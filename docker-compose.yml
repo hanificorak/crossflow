@@ -1,0 +1,101 @@
+# Set COMPOSE_PROJECT_NAME in .env to run more than one copy on a server.
+name: crossflow
+
+# Keep Docker logs from filling the disk
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    build:
+      context: .
+      target: app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_ROOT_PASSWORD: "" # the app does not need the root password
+    security_opt:
+      - no-new-privileges:true
+    logging: *logging
+    ports:
+      - "${APP_PORT:-8090}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+      backup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/up"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command: ["--performance-schema=OFF"] # saves about 200 MB of memory
+    logging: *logging
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:?}
+      MYSQL_USER: ${DB_USERNAME:?}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Takes a full backup on every "docker compose up", before migrations run.
+  backup:
+    image: mysql:8.4
+    restart: "no"
+    environment:
+      DB_DATABASE: ${DB_DATABASE:?}
+      MYSQL_PWD: ${DB_ROOT_PASSWORD:?}
+      TZ: ${APP_TIMEZONE:-UTC}
+    volumes:
+      - ./backups:/backups
+      - ./docker/backup.sh:/backup.sh:ro
+    entrypoint: ["bash", "/backup.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Takes a full backup every night (BACKUP_TIME, 03:30 by default).
+  backup-nightly:
+    image: mysql:8.4
+    restart: unless-stopped
+    init: true
+    environment:
+      DB_DATABASE: ${DB_DATABASE:?}
+      MYSQL_PWD: ${DB_ROOT_PASSWORD:?}
+      TZ: ${APP_TIMEZONE:-UTC}
+      BACKUP_TIME: ${BACKUP_TIME:-03:30}
+    volumes:
+      - ./backups:/backups
+      - ./docker/backup.sh:/backup.sh:ro
+      - ./docker/backup-nightly.sh:/backup-nightly.sh:ro
+    entrypoint: ["bash", "/backup-nightly.sh"]
+    logging: *logging
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # docker compose run --rm --build test
+  # Gets no .env and has no network, so it cannot reach a real database.
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    network_mode: none
+
+volumes:
+  db_data:

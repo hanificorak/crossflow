@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same image as "docker compose run --rm --build test"; compose itself needs a .env, so plain docker is used.
+      - name: Build test image
+        run: docker build --target test -t crossflow-test .
+
+      - name: Run tests
+        run: docker run --rm --network none crossflow-test
+
+      - name: Build app image
+        run: docker build --target app -t crossflow-app .

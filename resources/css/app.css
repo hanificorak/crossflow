@@ -1,0 +1,113 @@
+@import '@fontsource/poppins/latin-300.css';
+@import '@fontsource/poppins/latin-ext-300.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-ext-400.css';
+@import '@fontsource-variable/figtree';
+@import 'tailwindcss';
+
+@theme {
+    /* Figtree has no ₺ sign; it comes from Poppins */
+    --font-sans: 'Figtree Variable', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: #0b0b0c;
+    --color-ink-soft: #1c1c1f;
+    --color-canvas: #f2f2f4;
+    --color-line: #e4e4e8;
+    --color-mute: #66666f;
+    --color-lamp: #f6bd60;
+    --color-income: #12876b;
+    --color-expense: #e8853a;
+    --color-alert: #c0341d;
+}
+
+@view-transition { navigation: auto; }
+
+@layer base {
+    html { @apply bg-ink; -webkit-tap-highlight-color: transparent; scrollbar-gutter: stable; }
+    button, select, summary, label:has(input[type='radio']) { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--color-lamp); outline-offset: 2px; }
+    .bg-canvas :focus-visible, dialog :focus-visible { outline-color: var(--color-ink); }
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+    input[type='number'] { appearance: textfield; }
+}
+
+@layer components {
+    .card { @apply rounded-3xl bg-white; }
+    .h2 { @apply font-display text-lg text-ink; }
+
+    .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink ring-1 ring-line transition ring-inset hover:ring-ink active:scale-97 disabled:pointer-events-none disabled:opacity-50; }
+    .btn-primary { @apply bg-ink text-white ring-ink hover:bg-ink-soft; }
+    .btn-lamp { @apply bg-lamp ring-lamp hover:bg-[#ffd083] hover:ring-[#ffd083]; }
+    .btn-ghost { @apply bg-transparent text-white ring-white/25 hover:ring-white; }
+    .btn-danger { @apply bg-alert text-white ring-alert hover:bg-[#a52a15]; }
+    .btn-sm { @apply min-h-10 px-4 text-[13px]; }
+    .btn-icon { @apply inline-flex size-10 shrink-0 items-center justify-center rounded-full text-mute transition hover:bg-canvas hover:text-ink active:scale-95 disabled:pointer-events-none disabled:opacity-30; }
+
+    .input { @apply min-h-12 w-full rounded-2xl border border-transparent bg-canvas px-4 text-base text-ink transition outline-none placeholder:text-mute/60 hover:border-line focus:border-ink focus:bg-white; }
+    textarea.input { @apply py-3; }
+    select.input { @apply pr-9; }
+    .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+
+    .badge { @apply inline-flex items-center gap-1 rounded-full bg-canvas px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-mute; }
+    .badge-green { @apply bg-income/10 text-[#0c6750]; }
+    .badge-red { @apply bg-alert/10 text-alert; }
+    .badge-amber { @apply bg-lamp/30 text-[#6d4600]; }
+
+    .chip { @apply inline-flex min-h-11 items-center rounded-full bg-canvas px-4 text-sm font-medium text-ink transition has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink; }
+    .tile { @apply flex size-11 shrink-0 items-center justify-center rounded-2xl bg-canvas text-ink; }
+    .row { @apply flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-3.5 last:border-b-0 sm:px-6; }
+    .num { @apply whitespace-nowrap tabular-nums; }
+
+    /* Wordmark: --logo-h sets the height and everything else follows (calibrated to Poppins Light). */
+    .logo { --logo-h: 3.5rem; display: flex; width: fit-content; height: var(--logo-h); flex-direction: column; align-items: center; padding-inline: calc(var(--logo-h) * 0.0657); font-family: var(--font-display); font-weight: 300; color: #fff; white-space: nowrap; }
+    .logo-text { font-size: calc(var(--logo-h) * 0.5179); line-height: calc(var(--logo-h) * 0.6293); }
+    .logo-sub { margin-right: -0.53em; font-size: calc(var(--logo-h) * 0.2857); line-height: calc(var(--logo-h) * 0.1439); letter-spacing: 0.53em; }
+    .logo:not(:has(.logo-sub)) .logo-text { line-height: var(--logo-h); }
+
+    .nav-link { @apply flex min-h-11 items-center gap-3 rounded-2xl px-3.5 text-sm font-medium text-white/65 transition hover:bg-white/8 hover:text-white; }
+    .nav-link.active { @apply bg-white/10 text-white; }
+    .nav-link.active svg { @apply text-lamp; }
+    .tab { @apply flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium text-white/60; }
+    .tab.active { @apply text-white; }
+    .tab.active svg { @apply text-lamp; }
+
+    /* Light from the lamp */
+    .lamplight { background-image: radial-gradient(48rem 22rem at 88% -6rem, rgb(246 189 96 / 0.2), transparent 70%); }
+
+    /* Dialogs: a bottom sheet on phones, centred on desktop */
+    .sheet { @apply fixed inset-x-0 top-auto bottom-0 m-0 max-h-[88dvh] w-full max-w-none translate-y-8 overflow-y-auto rounded-t-[28px] bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-ink opacity-0 transition-all transition-discrete duration-200 sm:inset-0 sm:m-auto sm:h-fit sm:max-w-md sm:rounded-[28px] sm:pb-6; }
+    .sheet[open] { @apply translate-y-0 opacity-100; }
+    .sheet::backdrop { @apply bg-ink/0 transition-all transition-discrete duration-200; }
+    .sheet[open]::backdrop { @apply bg-ink/60; }
+    @starting-style {
+        .sheet[open] { @apply translate-y-8 opacity-0; }
+        .sheet[open]::backdrop { @apply bg-ink/0; }
+    }
+
+    /* Keep the end of the page clear of the install button */
+    body:has(#install:not([hidden])) main { @apply pb-48 lg:pb-32; }
+
+    .toast { animation: toast 4.5s ease forwards; }
+
+    /* Sign-in illustration */
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+    .light { opacity: 0; animation: light 0.9s 1.35s ease-out forwards; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes light { 0% { opacity: 0; } 18% { opacity: 0.7; } 30% { opacity: 0.15; } 100% { opacity: 1; } }
+@keyframes toast {
+    0% { opacity: 0; transform: translateY(-12px); }
+    6%, 90% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(-12px); visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    .draw, .light { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    .sheet, .sheet::backdrop, .btn, .btn-icon { transition: none; }
+}
