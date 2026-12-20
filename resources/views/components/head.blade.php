@@ -10,5 +10,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="{{ config('crossflow.short_name') }}">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="{{ route('manifest', [], false) }}">
+{{-- with the language cookie, so the installed app is named in the picked language --}}
+<link rel="manifest" href="{{ route('manifest', [], false) }}" crossorigin="use-credentials">
 @vite(['resources/css/app.css', 'resources/js/app.js'])

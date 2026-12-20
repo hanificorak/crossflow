@@ -3,8 +3,13 @@
 <head>
     <x-head :title="__('Sign in (title)')" />
 </head>
-<body class="flex min-h-dvh flex-col bg-ink text-ink antialiased lg:flex-row">
-    <section class="flex flex-col items-center justify-center px-6 pt-[calc(2.5rem+env(safe-area-inset-top))] text-white lg:w-[58%] lg:flex-none lg:p-12">
+<body class="relative flex min-h-dvh flex-col bg-ink text-ink antialiased lg:flex-row">
+    <x-language dark class="absolute top-[calc(0.75rem+env(safe-area-inset-top))] left-3 z-10 lg:top-6 lg:left-6" />
+    <section @class([
+        'flex flex-col items-center justify-center px-6 text-white lg:w-[58%] lg:flex-none lg:p-12',
+        'pt-[calc(2.5rem+env(safe-area-inset-top))]' => count(App\Support\Language::available()) < 2,
+        'pt-[calc(4.25rem+env(safe-area-inset-top))]' => count(App\Support\Language::available()) > 1,
+    ])>
         <h1><x-logo class="[--logo-h:4rem] sm:[--logo-h:5rem] lg:[--logo-h:7rem]" /></h1>
         <svg viewBox="30 60 580 372" class="mt-4 w-full max-w-sm overflow-visible lg:mt-12 lg:max-w-2xl" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <defs>

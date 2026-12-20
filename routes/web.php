@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\InstallmentController;
 use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LegacyRedirectController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SummaryController;
@@ -26,6 +27,8 @@ Route::withoutMiddleware([EncryptCookies::class, AddQueuedCookiesToResponse::cla
         Route::get('offline', 'offline')->name('offline');
         Route::get('icon-{size}.png', 'icon')->whereIn('size', AppShellController::ICON_SIZES)->name('icon');
     });
+
+Route::post('language', LanguageController::class)->name('language');
 
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthController::class, 'show'])->name('login');

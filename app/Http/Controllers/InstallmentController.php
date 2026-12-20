@@ -7,6 +7,7 @@ use App\Models\ActivityLog;
 use App\Models\Installment;
 use App\Models\InstallmentPlan;
 use App\Support\Format;
+use App\Support\Language;
 use App\Support\Money;
 use App\Support\Month;
 use Illuminate\Http\Request;
@@ -111,7 +112,7 @@ class InstallmentController extends Controller
                 'paid_by' => $paid ? $request->user()->id : null,
             ]);
 
-            ActivityLog::record(
+            Language::inDefault(fn () => ActivityLog::record(
                 $paid ? 'paid' : 'unpaid',
                 __(':title :number/:count · due :date · :amount', [
                     'title' => $plan->title,
@@ -121,7 +122,7 @@ class InstallmentController extends Controller
                     'amount' => Money::format($installment->amount, $plan->currency),
                 ]),
                 $installment,
-            );
+            ));
         });
 
         return back()->with('success', $paid ? __('Installment marked as paid.') : __('Installment marked as unpaid.'));

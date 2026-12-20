@@ -6,6 +6,7 @@ use App\Support\Currency;
 use App\Models\ActivityLog;
 use App\Models\Category;
 use App\Models\InventoryItem;
+use App\Support\Language;
 use App\Support\Money;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -89,7 +90,7 @@ class InventoryController extends Controller
             $item->quantity = $new;
             $item->saveQuietly();
 
-            ActivityLog::record('stock', $item->logTitle(), $item, [__('Quantity') => [(string) $old, (string) $new]]);
+            Language::inDefault(fn () => ActivityLog::record('stock', $item->logTitle(), $item, [__('Quantity') => [(string) $old, (string) $new]]));
         });
 
         return back()->with('success', __(':name: stock updated.', ['name' => $item->name]));

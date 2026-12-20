@@ -38,10 +38,13 @@
                 <a href="{{ $url }}" @class(['nav-link', 'active' => $active]) @if ($active) aria-current="page" @endif><x-icon :name="$icon" />{{ $label }}</a>
             @endforeach
         </nav>
-        <form method="post" action="{{ route('logout') }}" class="mt-auto pt-6">
-            @csrf
-            <button class="nav-link w-full"><x-icon name="logout" /><span class="truncate">{{ __('Sign out') }}</span></button>
-        </form>
+        <div class="mt-auto space-y-3 pt-6">
+            <x-language dark class="px-2" />
+            <form method="post" action="{{ route('logout') }}">
+                @csrf
+                <button class="nav-link w-full"><x-icon name="logout" /><span class="truncate">{{ __('Sign out') }}</span></button>
+            </form>
+        </div>
     </aside>
 
     <div class="flex min-h-dvh min-w-0 flex-1 flex-col">
@@ -129,7 +132,8 @@
                 <a href="{{ $url }}" @class(['flex min-h-14 items-center gap-3 rounded-2xl px-4 py-2 text-sm leading-tight font-medium', 'bg-ink text-white' => $active, 'bg-canvas' => ! $active])><x-icon :name="$icon" />{{ $label }}</a>
             @endforeach
         </nav>
-        <form method="post" action="{{ route('logout') }}" class="mt-4">
+        <x-language class="mt-4 justify-center" />
+        <form method="post" action="{{ route('logout') }}" class="mt-3">
             @csrf
             <button class="btn w-full"><x-icon name="logout" />{{ __('Sign out') }}</button>
         </form>

@@ -27,7 +27,7 @@ class ConfigurationTest extends TestCase
 
     private function english(): void
     {
-        config(['app.locale' => 'en']);
+        config(['crossflow.default_locale' => 'en']);
         $this->app->setLocale('en');
     }
 

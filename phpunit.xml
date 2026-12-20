@@ -27,6 +27,7 @@
         <env name="DELETE_PASSWORD" value="silme-sifresi" force="true"/>
         <env name="APP_LOCALE" value="tr" force="true"/>
         <env name="APP_FALLBACK_LOCALE" value="en" force="true"/>
+        <env name="APP_LOCALES" value="en,tr,de" force="true"/>
         <env name="APP_TIMEZONE" value="Europe/Istanbul" force="true"/>
         <env name="APP_NAME" value="CrossFlow" force="true"/>
         <env name="APP_SHORT_NAME" value="" force="true"/>
@@ -37,6 +38,12 @@
         <env name="CROSS_BORDER" value="true" force="true"/>
         <env name="CROSS_INCOME_LABEL" value="" force="true"/>
         <env name="CROSS_EXPENSE_LABEL" value="" force="true"/>
+        <env name="CROSS_INCOME_LABEL_EN" value="" force="true"/>
+        <env name="CROSS_INCOME_LABEL_TR" value="" force="true"/>
+        <env name="CROSS_INCOME_LABEL_DE" value="" force="true"/>
+        <env name="CROSS_EXPENSE_LABEL_EN" value="" force="true"/>
+        <env name="CROSS_EXPENSE_LABEL_TR" value="" force="true"/>
+        <env name="CROSS_EXPENSE_LABEL_DE" value="" force="true"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array" force="true"/>

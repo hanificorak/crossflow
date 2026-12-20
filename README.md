@@ -23,7 +23,7 @@ from its home country, so it keeps every currency apart and never adds them up.
 - **Users and logs**: one administrator, any number of staff. Every change is logged with old and new values; logs cannot be edited or deleted.
 - **Safe deleting**: deleting asks for a password from `.env`, and deleted rows stay in the database.
 - **Installable**: add it to the home screen or desktop; it works like an app and shows an offline page without a connection.
-- **English and Turkish**, with numbers and dates written the local way.
+- **English, Turkish and German**: each user picks a language on their device; numbers and dates are written the local way.
 
 ![Installments](docs/screenshots/installments.png)
 
@@ -74,11 +74,13 @@ docker compose up -d --force-recreate app
 | `APP_SHORT_NAME` | `APP_NAME` | Name under the home-screen icon |
 | `LOGO_TEXT`, `LOGO_SUBTEXT` | `APP_SHORT_NAME`, none | The wordmark; the subtext is set small and spaced out under it |
 | `ICON_LETTER` | first letter of `LOGO_TEXT` | The letter on the app icon |
-| `APP_LOCALE` | `en` | `en` or `tr` |
+| `APP_LOCALE` | `en` | Default language: `en`, `tr` or `de`. Logs are written in it |
+| `APP_LOCALES` | `en,tr,de` | Languages offered in the switcher; a single one hides it |
 | `APP_TIMEZONE` | `UTC` | Also used for the nightly backup time |
 | `CURRENCIES` | `USD,EUR` | ISO 4217 codes; the first is the default in forms |
 | `CROSS_BORDER` | `true` | `false` hides the two cross-border sections |
-| `CROSS_INCOME_LABEL`, `CROSS_EXPENSE_LABEL` | "Cross-border income / expenses" | Names of those sections, e.g. "Income from Spain" |
+| `CROSS_INCOME_LABEL`, `CROSS_EXPENSE_LABEL` | "Cross-border income / expenses" | Names of those sections in every language, e.g. "Income from Spain" |
+| `CROSS_INCOME_LABEL_EN`, `_TR`, `_DE` (and `CROSS_EXPENSE_LABEL_…`) | none | The name in one language, e.g. `CROSS_INCOME_LABEL_DE="Einnahmen aus Spanien"` |
 | `APP_PORT` | `8090` | Use `127.0.0.1:8090` behind a reverse proxy |
 | `BACKUP_TIME` | `03:30` | Time of the nightly backup |
 | `COMPOSE_PROJECT_NAME` | `crossflow` | Set it to run more than one copy on one server; each name gets its own database volume |
@@ -134,8 +136,10 @@ docker compose run --rm --build test
 ```
 
 The stack is Laravel 13 on PHP 8.5, MySQL 8.4, Blade with Tailwind CSS 4, and a little plain JavaScript.
-Interface text is written in English with `__()`; Turkish lives in `lang/tr.json`.
-Adding a language means adding `lang/<code>.json` and, if needed, `lang/<code>/validation.php`.
+Interface text is written in English with `__()`; Turkish and German live in `lang/tr.json` and `lang/de.json`.
+A test fails when a text has no translation in either file.
+Adding a language means adding `lang/<code>.json`, `lang/<code>/validation.php` and `lang/<code>/defaults.php`,
+and its name in `App\Support\Language::NAMES`.
 
 ## Rules the app follows
 

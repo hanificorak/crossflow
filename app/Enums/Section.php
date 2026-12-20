@@ -58,10 +58,22 @@ enum Section: string
         return match ($this) {
             self::Income => __('Income'),
             self::Expense => __('Expenses'),
-            self::CrossIncome => config('crossflow.cross_border.income_label') ?? __('Cross-border income'),
-            self::CrossExpense => config('crossflow.cross_border.expense_label') ?? __('Cross-border expenses'),
+            self::CrossIncome => self::configured('income_label') ?? __('Cross-border income'),
+            self::CrossExpense => self::configured('expense_label') ?? __('Cross-border expenses'),
             self::OtherExpense => __('Other expenses'),
         };
+    }
+
+    /** Label from .env: the one for the current language, else the one for all languages. */
+    private static function configured(string $key): ?string
+    {
+        $labels = config("crossflow.cross_border.{$key}");
+
+        if (! is_array($labels)) {
+            return filled($labels) ? $labels : null;
+        }
+
+        return $labels[app()->getLocale()] ?? $labels['*'] ?? null;
     }
 
     public function icon(): string

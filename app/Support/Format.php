@@ -13,7 +13,7 @@ class Format
 
     public static function commaDecimal(): bool
     {
-        return in_array(strtok(app()->getLocale(), '_-'), self::COMMA_DECIMAL, true);
+        return in_array(self::language(), self::COMMA_DECIMAL, true);
     }
 
     public static function decimals(float $value, int $decimals = 2): string
@@ -28,21 +28,26 @@ class Format
         return self::decimals($value, 0);
     }
 
+    /** %86 | 86 % | 86% */
     public static function percent(int|float $value): string
     {
-        return self::isTurkish() ? '%'.self::number($value) : self::number($value).'%';
+        return match (self::language()) {
+            'tr' => '%'.self::number($value),
+            'de' => self::number($value)."\u{00A0}%",
+            default => self::number($value).'%',
+        };
     }
 
-    /** 16.12.2026 | 16 Dec 2026 */
+    /** 16.12.2026 | 16.12.2026 | 16 Dec 2026 */
     public static function date(DateTimeInterface $date): string
     {
-        return self::carbon($date)->translatedFormat(self::isTurkish() ? 'd.m.Y' : 'j M Y');
+        return self::carbon($date)->translatedFormat(self::pattern('d.m.Y', 'd.m.Y', 'j M Y'));
     }
 
-    /** 16.12 | 16 Dec */
+    /** 16.12 | 16.12. | 16 Dec */
     public static function shortDate(DateTimeInterface $date): string
     {
-        return self::carbon($date)->translatedFormat(self::isTurkish() ? 'd.m' : 'j M');
+        return self::carbon($date)->translatedFormat(self::pattern('d.m', 'd.m.', 'j M'));
     }
 
     public static function dateTime(DateTimeInterface $date): string
@@ -50,15 +55,25 @@ class Format
         return self::date($date).' '.$date->format('H:i');
     }
 
-    /** Heading for a day in a list: "16 Aralık, Çarşamba" | "Wednesday, 16 December" */
+    /** Heading for a day in a list: "16 Aralık, Çarşamba" | "Mittwoch, 16. Dezember" | "Wednesday, 16 December" */
     public static function day(DateTimeInterface $date): string
     {
-        return self::carbon($date)->translatedFormat(self::isTurkish() ? 'j F, l' : 'l, j F');
+        return self::carbon($date)->translatedFormat(self::pattern('j F, l', 'l, j. F', 'l, j F'));
     }
 
-    public static function isTurkish(): bool
+    /** Language part of the locale: "de" for de_AT. */
+    public static function language(): string
     {
-        return strtok(app()->getLocale(), '_-') === 'tr';
+        return strtok(app()->getLocale(), '_-');
+    }
+
+    private static function pattern(string $turkish, string $german, string $other): string
+    {
+        return match (self::language()) {
+            'tr' => $turkish,
+            'de' => $german,
+            default => $other,
+        };
     }
 
     private static function carbon(DateTimeInterface $date): Carbon

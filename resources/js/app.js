@@ -97,6 +97,12 @@ document.addEventListener('submit', (event) => {
         return;
     }
     if (form.method === 'post') {
+        // A disabled button is not sent, so keep the value of the one that was pressed.
+        const { submitter } = event;
+        if (submitter?.name) {
+            const input = Object.assign(document.createElement('input'), { type: 'hidden', name: submitter.name, value: submitter.value });
+            form.append(input);
+        }
         form.querySelectorAll('button:not([type=button])').forEach((button) => (button.disabled = true));
     }
 });

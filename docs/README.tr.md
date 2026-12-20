@@ -18,7 +18,7 @@ para birimlerini ayrı tutar, hiçbir yerde birbirine eklemez.
 - **Kullanıcılar ve loglar**: bir yönetici, istenen sayıda personel. Her değişiklik eski ve yeni değeriyle loglanır; loglar değiştirilemez ve silinemez.
 - **Güvenli silme**: silme işlemi `.env` içindeki şifreyi sorar; silinen kayıtlar veritabanında kalır.
 - **Uygulama olarak yükleme**: ana ekrana veya masaüstüne eklenir; bağlantı yokken bilgilendirme sayfası gösterir.
-- **İngilizce ve Türkçe**; sayılar ve tarihler dile uygun yazılır.
+- **İngilizce, Türkçe ve Almanca**: her kullanıcı kendi cihazında dil seçer; sayılar ve tarihler dile uygun yazılır.
 
 ## Kurulum
 
@@ -67,11 +67,13 @@ docker compose up -d --force-recreate app
 | `APP_SHORT_NAME` | `APP_NAME` | Ana ekran simgesinin altındaki ad |
 | `LOGO_TEXT`, `LOGO_SUBTEXT` | `APP_SHORT_NAME`, yok | Logo yazısı; alt yazı küçük ve aralıklı yazılır |
 | `ICON_LETTER` | `LOGO_TEXT`'in ilk harfi | Uygulama simgesindeki harf |
-| `APP_LOCALE` | `en` | `en` veya `tr` |
+| `APP_LOCALE` | `en` | Varsayılan dil: `en`, `tr` veya `de`. Loglar bu dilde yazılır |
+| `APP_LOCALES` | `en,tr,de` | Dil seçicide sunulan diller; tek dil yazılırsa seçici gizlenir |
 | `APP_TIMEZONE` | `UTC` | Gece yedeğinin saati de buna göredir |
 | `CURRENCIES` | `USD,EUR` | ISO 4217 kodları; ilki formlarda varsayılandır |
 | `CROSS_BORDER` | `true` | `false` iki sınır ötesi bölümü gizler |
-| `CROSS_INCOME_LABEL`, `CROSS_EXPENSE_LABEL` | "Yurt dışından gelirler / Yurt dışına giderler" | Bu bölümlerin adı, ör. "Türkiye'den Gelirler" |
+| `CROSS_INCOME_LABEL`, `CROSS_EXPENSE_LABEL` | "Yurt dışından gelirler / Yurt dışına giderler" | Bu bölümlerin tüm dillerdeki adı, ör. "Türkiye'den Gelirler" |
+| `CROSS_INCOME_LABEL_EN`, `_TR`, `_DE` (ve `CROSS_EXPENSE_LABEL_…`) | yok | Tek bir dildeki ad, ör. `CROSS_INCOME_LABEL_DE="Einnahmen aus der Türkei"` |
 | `APP_PORT` | `8090` | Reverse proxy arkasında `127.0.0.1:8090` |
 | `BACKUP_TIME` | `03:30` | Gece yedeğinin saati |
 | `COMPOSE_PROJECT_NAME` | `crossflow` | Aynı sunucuda birden fazla kopya için; her ad kendi veritabanı birimini kullanır |

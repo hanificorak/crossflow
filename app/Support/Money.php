@@ -45,7 +45,7 @@ class Money
         };
     }
 
-    /** 1.250,50 ₺ | €1,250.50 */
+    /** 1.250,50 ₺ | 1.250,50 € | €1,250.50 */
     public static function format(string|int|float|null $amount, Currency $currency): string
     {
         $amount = round((float) $amount, 2);
@@ -66,13 +66,17 @@ class Money
         return Format::decimals((float) $amount);
     }
 
-    /** Short form for chart axes: "1,5 bin" | "1.5k" */
+    /** Short form for chart axes: "1,5 bin" | "1,5 Tsd." | "1.5k" */
     public static function compact(float $amount): string
     {
-        $turkish = Format::isTurkish();
+        [$thousand, $million] = match (Format::language()) {
+            'tr' => [' bin', ' mn'],
+            'de' => [' Tsd.', ' Mio.'],
+            default => ['k', 'M'],
+        };
         [$value, $unit] = match (true) {
-            $amount >= 1_000_000 => [$amount / 1_000_000, $turkish ? ' mn' : 'M'],
-            $amount >= 1_000 => [$amount / 1_000, $turkish ? ' bin' : 'k'],
+            $amount >= 1_000_000 => [$amount / 1_000_000, $million],
+            $amount >= 1_000 => [$amount / 1_000, $thousand],
             default => [$amount, ''],
         };
 

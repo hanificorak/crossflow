@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\ActivityLog;
+use App\Support\Language;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -49,7 +50,7 @@ class VerifyDeletePassword
             RateLimiter::hit(self::SHARED_KEY, 3600);
 
             $target = collect($request->route()->parameters())->first();
-            ActivityLog::record('delete_denied', $target->logTitle(), $target);
+            Language::inDefault(fn () => ActivityLog::record('delete_denied', $target->logTitle(), $target));
 
             return back()->with('error', __('Wrong delete password. Nothing was deleted.'));
         }

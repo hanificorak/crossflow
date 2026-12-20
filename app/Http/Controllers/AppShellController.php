@@ -36,7 +36,7 @@ class AppShellController extends Controller
                 $shortcut(__('Add expense'), route('transactions.create', Section::Expense->slug(), false)),
                 $shortcut(__('Installments'), route('installments.index', [], false)),
             ],
-        ], 200, ['Content-Type' => 'application/manifest+json', 'Cache-Control' => 'public, max-age=3600'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        ], 200, ['Content-Type' => 'application/manifest+json', 'Cache-Control' => 'private, max-age=3600', 'Vary' => 'Cookie'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     public function icon(string $size): Response
@@ -84,11 +84,11 @@ class AppShellController extends Controller
             });
             JS;
 
-        return response($script, 200, ['Content-Type' => 'text/javascript; charset=utf-8', 'Cache-Control' => 'no-cache']);
+        return response($script, 200, ['Content-Type' => 'text/javascript; charset=utf-8', 'Cache-Control' => 'no-cache', 'Vary' => 'Cookie']);
     }
 
     public function offline()
     {
-        return response()->view('offline')->header('Cache-Control', 'no-cache');
+        return response()->view('offline')->header('Cache-Control', 'no-cache')->header('Vary', 'Cookie');
     }
 }
