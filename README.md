@@ -17,7 +17,7 @@ Built for businesses whose money crosses a border: every currency stays separate
 [![GitHub stars](https://img.shields.io/github/stars/hanificorak/crossflow?style=social)](https://github.com/hanificorak/crossflow/stargazers)
 [![Follow @hanificorak](https://img.shields.io/github/followers/hanificorak?label=Follow&style=social)](https://github.com/hanificorak)
 
-[Quick start](#quick-start) · [Features](#features) · [Screenshots](#screenshots) · [Configuration](#configuration) · [Türkçe](docs/README.tr.md)
+[Quick start](#quick-start) · [Features](#features) · [Screenshots](#screenshots) · [Configuration](#configuration) · [Türkçe](docs/README.tr.md) · [Detailed guide (TR)](https://guncelkod.com/articles/acik-kaynak/acik-kaynak-gelir-gider-ve-stok-takip-uygulamasi-crossflow-ozellikler-ve-docker-ile-kurulum)
 
 </div>
 
@@ -116,6 +116,9 @@ CrossFlow takes the place of that spreadsheet:
 | Tests | PHPUnit in an isolated container with in-memory SQLite and no network |
 
 ## Quick start
+
+> [!NOTE]
+> A detailed **Turkish usage and installation guide** is available on guncelkod.com: [CrossFlow: features and setup with Docker](https://guncelkod.com/articles/acik-kaynak/acik-kaynak-gelir-gider-ve-stok-takip-uygulamasi-crossflow-ozellikler-ve-docker-ile-kurulum).
 
 You only need **Docker with Compose**.
 

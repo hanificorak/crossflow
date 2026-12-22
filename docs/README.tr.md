@@ -17,7 +17,7 @@ Parası sınır ötesine de akan işletmeler için tasarlandı: her para birimi 
 [![GitHub stars](https://img.shields.io/github/stars/hanificorak/crossflow?style=social)](https://github.com/hanificorak/crossflow/stargazers)
 [![Follow @hanificorak](https://img.shields.io/github/followers/hanificorak?label=Follow&style=social)](https://github.com/hanificorak)
 
-[Kurulum](#kurulum) · [Özellikler](#özellikler) · [Ekran görüntüleri](#ekran-görüntüleri) · [Ayarlar](#ayarlar) · [English](../README.md)
+[Kurulum](#kurulum) · [Özellikler](#özellikler) · [Ekran görüntüleri](#ekran-görüntüleri) · [Ayarlar](#ayarlar) · [Detaylı rehber](https://guncelkod.com/articles/acik-kaynak/acik-kaynak-gelir-gider-ve-stok-takip-uygulamasi-crossflow-ozellikler-ve-docker-ile-kurulum) · [English](../README.md)
 
 </div>
 
@@ -118,6 +118,9 @@ CrossFlow o tablonun yerini alır:
 | Testler | Bellekteki SQLite ile, ağı kapalı ayrı bir konteynerde PHPUnit |
 
 ## Kurulum
+
+> [!NOTE]
+> Özellikleri, kurulumu ve kullanımı adım adım anlatan **Türkçe rehber** guncelkod.com'da: [Açık kaynak gelir gider ve stok takip uygulaması CrossFlow: özellikler ve Docker ile kurulum](https://guncelkod.com/articles/acik-kaynak/acik-kaynak-gelir-gider-ve-stok-takip-uygulamasi-crossflow-ozellikler-ve-docker-ile-kurulum).
 
 Yalnızca **Docker ve Compose** gerekir.
 
